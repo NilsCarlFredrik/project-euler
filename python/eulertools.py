@@ -2,7 +2,7 @@
 #
 # Nils Broman, 2025-10-27
 
-import time
+import time, math
 from functools import wraps
 
 
@@ -27,3 +27,29 @@ class Timer:
         self._exit_time = time.time()
         print(f"{(self._exit_time - self._enter_time)*1e3:.2f} ms elapsed")
 
+
+# Checks if a number (integer) n is prime
+def is_prime(n: int):
+    if n < 2:
+        return False
+    elif n == 2: 
+        return True
+    elif n % 2 == 0:
+        return False
+    else:
+        for i in range(3, math.isqrt(n) + 1, 2):
+            if n % i == 0:
+                return False
+        return True
+    
+
+# Returns a list of all primes up to N, using Sieve of Eratosthenes
+def list_primes(N: int):
+    sieve = [True] * (N+1)
+    sieve[0] = False
+    sieve[1] = False
+    for i in range(2, math.isqrt(N) + 1):
+        if sieve[i]:
+            for j in range(i*i, N + 1, i):
+                sieve[j] = False
+    return [i for (i, prime) in enumerate(sieve) if prime]
