@@ -21,7 +21,6 @@ def num_to_word(n):
         return ONETIES[n%10]
     elif 20 <= n < 100:
         return TENS[n//10] + (num_to_word(n%10) if n%10 else "")
-        # return TENS[n//10] + (ONES_AND_ONETIES[n%10] if n%10 else "")
     elif 100 <= n < 1000:
         return num_to_word(n//100) + "hundred" + ("and" + num_to_word(n%100) if n%100 else "")
     elif 1000 <= n < 1000000:

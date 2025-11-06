@@ -3,7 +3,7 @@
 # Nils Broman, 2025-10-27
 
 import time, math
-from functools import wraps
+from functools import wraps, cache
 
 
 
@@ -53,3 +53,12 @@ def list_primes(N: int):
             for j in range(i*i, N + 1, i):
                 sieve[j] = False
     return [i for (i, prime) in enumerate(sieve) if prime]
+
+# Factorial function with caching
+@cache
+def factorial(n):
+    return n * factorial(n-1) if n else 1
+
+# Combinations function n choose k
+def combinations(n, k):
+    return factorial(n)//(factorial(k)*(factorial(n-k)))
